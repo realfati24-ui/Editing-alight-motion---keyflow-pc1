@@ -96,7 +96,7 @@ function Gizmo({ rect, d }: { rect: { l: number; t: number; w: number; h: number
     e.stopPropagation(); e.preventDefault(); (e.target as HTMLElement).setPointerCapture(e.pointerId)
     const sx = e.clientX, sy = e.clientY, x0 = r.x, y0 = r.y, s0 = r.scaleX, parent = (e.currentTarget as HTMLElement).parentElement!.getBoundingClientRect()
     const ccx = parent.left + cx, ccy = parent.top + cy, dist0 = Math.hypot(sx - ccx, sy - ccy) || 1
-    const move = (ev: PointerEvent) => {
+    const move = (ev: globalThis.PointerEvent) => {
       if (mode === 'move') { setProp(c.id, 'x', x0 + (ev.clientX - sx) / d, true); setProp(c.id, 'y', y0 + (ev.clientY - sy) / d, true) }
       else if (mode === 'scale') { const k = Math.max(0.02, (s0 * Math.hypot(ev.clientX - ccx, ev.clientY - ccy)) / dist0); setProp(c.id, 'scaleX', k, true); setProp(c.id, 'scaleY', k * (r.scaleY / (r.scaleX || 1)), true) }
       else setProp(c.id, 'rotation', (Math.atan2(ev.clientY - ccy, ev.clientX - ccx) * 180) / Math.PI + 90, true)

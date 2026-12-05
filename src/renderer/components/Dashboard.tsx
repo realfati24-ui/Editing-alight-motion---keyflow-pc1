@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Icon, Crown, Logo } from '../icons'
 import { actions, useAll, Screen } from '../store'
 import { tr } from '../i18n'
@@ -236,7 +236,8 @@ function SettingsPage() {
 export function DashboardView() {
   const s = useAll()
   useEffect(() => { (window as any).__hasProject = () => !!s.project }, [s.project])
-  const page = { home: <Home />, projects: <Projects />, templates: <Templates />, assets: <Assets />, effects: <Effects />, presets: <Presets />, downloads: <Downloads />, premium: <Premium />, settings: <SettingsPage /> }[s.screen as string]
+  const pages: Record<string, ReactNode> = { home: <Home />, projects: <Projects />, templates: <Templates />, assets: <Assets />, effects: <Effects />, presets: <Presets />, downloads: <Downloads />, premium: <Premium />, settings: <SettingsPage /> }
+  const page = pages[s.screen]
   return <div className="shell"><Sidebar />{page}</div>
 }
 void newTrack; void addTrack
