@@ -1,0 +1,10 @@
+import { actions, getState } from '../../src/renderer/store'
+import { newProject, newClip, sizeFor } from '../../src/shared/model'
+import { importMedia } from '../../src/renderer/media'
+import { exportQueue } from '../../src/renderer/exportRunner'
+import { playback } from '../../src/renderer/playback'
+import { newFx } from '../../src/engine/effects'
+import { kf } from '../../src/engine/keyframes'
+import { serializeProject, parseProject } from '../../src/engine/serialize'
+import * as T from '../../src/engine/timeline'
+;(window as any).E = { actions, getState, newProject, newClip, sizeFor, importMedia, exportQueue, playback, newFx, kf, serializeProject, parseProject, T }

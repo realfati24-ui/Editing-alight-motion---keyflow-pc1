@@ -1,0 +1,73 @@
+{
+  "name": "jayden-edit",
+  "productName": "Jayden Edit",
+  "version": "0.1.0",
+  "description": "Jayden Edit - desktop video & motion editor (Electron + React + TypeScript + FFmpeg)",
+  "author": "Jayden",
+  "license": "MIT",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"npm:dev:electron\"",
+    "dev:electron": "npm run build:electron && wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "build:electron": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --external:electron --external:ffmpeg-static --external:ffprobe-static --outdir=dist-electron --format=cjs",
+    "build": "tsc --noEmit && vite build && npm run build:electron",
+    "start": "npm run build && electron .",
+    "test": "tsx tests/engine.test.ts",
+    "dist": "npm run build && electron-builder --win --x64",
+    "typecheck": "tsc --noEmit",
+    "test:media": "tsx tests/export.test.ts && tsx tests/media.test.ts",
+    "test:integration": "tsx tests/e2e/run.mts && tsx tests/ui/run.mts",
+    "test:all": "npm run typecheck && npm test && npm run test:media && npm run test:integration"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.23.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4",
+    "vite": "^5.3.5",
+    "wait-on": "^7.2.0",
+    "playwright": "^1.46.0"
+  },
+  "build": {
+    "appId": "com.jayden.edit",
+    "productName": "Jayden Edit",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**",
+      "node_modules/ffprobe-static/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "JaydenEdit-${version}-${arch}.${ext}",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
