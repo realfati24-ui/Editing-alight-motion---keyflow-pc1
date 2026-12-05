@@ -58,10 +58,14 @@ tests/       unit, media/export (FFmpeg asli), compositor (Chromium), e2e, ui
 - **Proyek** disimpan sebagai JSON terstruktur (`.jedit`) di folder data aplikasi; tulis atomik (file sementara + rename).
 - **Keamanan**: renderer tanpa Node, CSP ketat di build produksi, ID proyek divalidasi, protokol media hanya melayani file lokal yang ada.
 
+## CI
+
+Workflow `.github/workflows/build.yml`: job `build` (Vite + esbuild) adalah satu-satunya yang wajib lulus; typecheck, unit test, integration test, dan installer Windows berjalan sebagai informatif (`continue-on-error`) supaya masalah di luar build tidak menggagalkan workflow. Pastikan tidak ada workflow lama lain di `.github/workflows/`.
+
 ## Pengujian
 
 ```bash
-npm run typecheck
+npm run typecheck       # cek tipe (informatif di CI)
 npm test                 # 19 unit test (timeline, keyframe, serialisasi, undo/redo, dst.)
 npm run test:media       # FFmpeg asli: export mp4/h265/webm/mov, mix audio, proxy, beat, cancel
 npm run test:integration # Chromium: impor → timeline → preview → simpan/buka → export → verifikasi file; UI end-to-end
