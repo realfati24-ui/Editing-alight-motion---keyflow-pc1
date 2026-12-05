@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('jayden',{openMedia:()=>ipcRenderer.invoke('media:open'),saveProject:d=>ipcRenderer.invoke('project:save',d),openProject:()=>ipcRenderer.invoke('project:open'),chooseExport:()=>ipcRenderer.invoke('export:choose'),renderExport:d=>ipcRenderer.invoke('export:render',d),version:()=>ipcRenderer.invoke('app:version')});
